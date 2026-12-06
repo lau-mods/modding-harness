@@ -7,7 +7,8 @@
 
 | 役割 | 既定のツール |
 |---|---|
-| 実装・修正・コードレビュー | opencode |
+| 実装・修正 | Codex CLI |
+| コードレビュー | opencode |
 | 計画・仕様変更・E2E 画面レビュー | Claude Code CLI |
 | ゲームロジックの確認 | NeoForge GameTest |
 | 描画の確認（E2E） | NeoForge 専用サーバー + MC Pilot（`mct`）で操作する Minecraft クライアント |
@@ -39,7 +40,7 @@ node .harness/dist/cli/main.js <command>
 
 ```sh
 cd my-mod
-git submodule add [https://github.com/lau-mods/modding-harness.git](https://github.com/lau-mods/modding-harness.git) .harness
+git submodule add https://github.com/lau-mods/modding-harness.git .harness
 npm --prefix .harness ci
 npm --prefix .harness run build
 node .harness/dist/cli/main.js init
@@ -60,10 +61,10 @@ node .harness/dist/cli/main.js init
 Harness を別の場所にクローンしてビルドし、`create` を実行します。指定したテンプレートリポジトリから独立した Git リポジトリを作り、Harness の導入・ビルド・初期化・初回コミットまで一括で行います。
 
 ```sh
-git clone [https://github.com/lau-mods/modding-harness.git](https://github.com/lau-mods/modding-harness.git)
+git clone https://github.com/lau-mods/modding-harness.git
 npm --prefix modding-harness ci && npm --prefix modding-harness run build
 node modding-harness/dist/cli/main.js create ./my-mod \
-  --template-repo [https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle.git](https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle.git)
+  --template-repo https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle.git
 ```
 
 テンプレートの特定リビジョンを使う場合は `--template-ref <ref>` を指定してください。
@@ -81,9 +82,9 @@ node modding-harness/dist/cli/main.js create ./my-mod \
   "agents": {
     "plan": { "type": "claude", "command": "claude", "model": "claude-opus-5-5", "effort": "high" },
     "implementation": {
-      "type": "opencode",
-      "command": "opencode",
-      "model": "openai/gpt-5.6-sol",
+      "type": "codex",
+      "command": "codex",
+      "model": "gpt-5.6-sol",
       "effort": "high"
     },
     "codeReview": {

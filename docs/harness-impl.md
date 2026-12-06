@@ -61,7 +61,7 @@ Harness は Linux および macOS のローカル開発環境で使用する。
 | Git | Git repository および submodule |
 | Java | 対象 NeoForge version に適合 |
 | Build | Gradle Wrapper |
-| Implementation Agent | opencode (既定)、Codex CLI または Claude Code CLI |
+| Implementation Agent | Codex CLI (既定)、Claude Code CLI または opencode |
 | Review Agent | opencode (Code Review 既定)、Claude Code CLI (E2E レビュー既定) または Codex CLI |
 | GameTest | NeoForge GameTest |
 | Minecraft 操作 | MC Pilot |
@@ -400,9 +400,9 @@ Milestone の checkpoint 作成時には最新の進捗を commit に含める�
       "effort": "high"
     },
     "implementation": {
-      "type": "opencode",
-      "command": "opencode",
-      "model": "openai/gpt-5.6-sol",
+      "type": "codex",
+      "command": "codex",
+      "model": "gpt-5.6-sol",
       "effort": "high"
     },
     "codeReview": {
