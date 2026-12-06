@@ -61,8 +61,8 @@ Harness は Linux および macOS のローカル開発環境で使用する。
 | Git | Git repository および submodule |
 | Java | 対象 NeoForge version に適合 |
 | Build | Gradle Wrapper |
-| Implementation Agent | Codex CLI (既定)、Claude Code CLI または opencode |
-| Review Agent | Claude Code CLI (既定)、Codex CLI または opencode |
+| Implementation Agent | opencode (既定)、Codex CLI または Claude Code CLI |
+| Review Agent | opencode (Code Review 既定)、Claude Code CLI (E2E レビュー既定) または Codex CLI |
 | GameTest | NeoForge GameTest |
 | Minecraft 操作 | MC Pilot |
 | Game Runtime | NeoForge dedicated server および Minecraft client |
@@ -406,16 +406,16 @@ Milestone の checkpoint 作成時には最新の進捗を commit に含める�
       "effort": "high"
     },
     "codeReview": {
-      "type": "claude",
-      "command": "claude",
-      "initial": { "model": "claude-opus-5-5", "effort": "medium" },
-      "retry": { "model": "claude-sonnet-5-5", "effort": "medium" }
+      "type": "opencode",
+      "command": "opencode",
+      "initial": { "model": "opencode-go/deepseek-v4.1-flash", "effort": "high" },
+      "retry": { "model": "opencode-go/deepseek-v4.1-flash", "effort": "high" }
     },
     "e2eReview": {
       "type": "claude",
       "command": "claude",
-      "initial": { "model": "claude-opus-5-5", "effort": "high" },
-      "retry": { "model": "claude-sonnet-5-5", "effort": "high" }
+      "initial": { "model": "claude-opus-5-5", "effort": "medium" },
+      "retry": { "model": "claude-sonnet-5-5", "effort": "medium" }
     }
   },
   "runtime": {

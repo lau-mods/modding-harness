@@ -118,8 +118,8 @@ export function defaultConfig(): HarnessConfig {
     agents: {
       plan: { type: 'claude', command: 'claude', model: 'claude-opus-5-5', effort: 'high' },
       implementation: { type: 'opencode', command: 'opencode', model: 'openai/gpt-5.6-sol', effort: 'high' },
-      codeReview: { type: 'claude', command: 'claude', initial: { model: 'claude-opus-5-5', effort: 'medium' }, retry: { model: 'claude-sonnet-5-5', effort: 'medium' } },
-      e2eReview: { type: 'claude', command: 'claude', initial: { model: 'claude-opus-5-5', effort: 'high' }, retry: { model: 'claude-sonnet-5-5', effort: 'high' } },
+      codeReview: { type: 'opencode', command: 'opencode', initial: { model: 'opencode-go/deepseek-v4.1-flash', effort: 'high' }, retry: { model: 'opencode-go/deepseek-v4.1-flash', effort: 'high' } },
+      e2eReview: { type: 'claude', command: 'claude', initial: { model: 'claude-opus-5-5', effort: 'medium' }, retry: { model: 'claude-sonnet-5-5', effort: 'medium' } },
     },
     runtime: { command: 'mct', server: null, clients: [], deploy: [], logs: [] },
   };
